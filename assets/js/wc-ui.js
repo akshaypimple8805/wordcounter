@@ -507,9 +507,82 @@
       });
     }
 
-    // Textarea input
+    // Textarea input, Undo stack, Paste & Live Selection Count
+    var undoStack = [];
+    var undoBtn = document.getElementById("btn-undo-text");
+    var pasteBtn = document.getElementById("btn-paste-text");
+    var selectionPill = document.getElementById("selection-pill");
+
+    function pushUndoSnapshot(prevText) {
+      if (typeof prevText !== "string") return;
+      if (undoStack.length && undoStack[undoStack.length - 1] === prevText) return;
+      undoStack.push(prevText);
+      if (undoStack.length > 20) undoStack.shift();
+      if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+    }
+
+    function updateSelectionPill() {
+      if (!selectionPill || !textarea) return;
+      var s = textarea.selectionStart || 0;
+      var e = textarea.selectionEnd || 0;
+      if (e <= s) {
+        selectionPill.hidden = true;
+        return;
+      }
+      var slice = textarea.value.slice(s, e);
+      var selRes = Engine.analyzeText(slice, { mode: state.wordMode, locale: "auto" });
+      selectionPill.textContent = tr("lbl_selected", "Selected") + ": " + fmtNum(selRes.words) + " w / " + fmtNum(selRes.charsWithSpaces) + " ch";
+      selectionPill.hidden = false;
+    }
+
     if (textarea) {
-      textarea.addEventListener("input", updateAnalysis);
+      textarea.addEventListener("input", function () {
+        updateAnalysis();
+        updateSelectionPill();
+      });
+      textarea.addEventListener("mouseup", updateSelectionPill);
+      textarea.addEventListener("keyup", updateSelectionPill);
+      textarea.addEventListener("select", updateSelectionPill);
+      textarea.addEventListener("touchend", updateSelectionPill);
+    }
+
+    if (undoBtn) {
+      undoBtn.addEventListener("click", function () {
+        if (!textarea || undoStack.length === 0) return;
+        textarea.value = undoStack.pop();
+        undoBtn.disabled = undoStack.length === 0;
+        textarea.focus();
+        updateAnalysis();
+        updateSelectionPill();
+        showToast(tr("toast_undone", "Previous text restored."));
+      });
+    }
+
+    if (pasteBtn) {
+      pasteBtn.addEventListener("click", function () {
+        if (!textarea) return;
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          navigator.clipboard.readText().then(function (clip) {
+            if (typeof clip === "string" && clip.length > 0) {
+              pushUndoSnapshot(textarea.value);
+              textarea.value = clip;
+              textarea.focus();
+              updateAnalysis();
+              updateSelectionPill();
+              showToast(tr("toast_pasted", "Text pasted from clipboard."));
+            } else {
+              textarea.focus();
+              showToast(tr("toast_paste_err", "Use Ctrl+V or long-press Paste inside the box."));
+            }
+          }).catch(function () {
+            textarea.focus();
+            showToast(tr("toast_paste_err", "Use Ctrl+V or long-press Paste inside the box."));
+          });
+        } else {
+          textarea.focus();
+          showToast(tr("toast_paste_err", "Use Ctrl+V or long-press Paste inside the box."));
+        }
+      });
     }
 
     // Sample pills
@@ -524,9 +597,11 @@
         if (btn) {
           btn.addEventListener("click", function () {
             if (textarea) {
+              if (textarea.value) pushUndoSnapshot(textarea.value);
               textarea.value = SAMPLES[item.lang];
               textarea.focus();
               updateAnalysis();
+              updateSelectionPill();
               if (calcWordsPanel && !calcWordsPanel.hidden && calcModeTextBtn) {
                 calcModeTextBtn.click();
               }
@@ -667,8 +742,10 @@
         if (btn) {
           btn.addEventListener("click", function () {
             if (!textarea || !textarea.value) return;
+            pushUndoSnapshot(textarea.value);
             textarea.value = Engine.transformText(textarea.value, item.act);
             updateAnalysis();
+            updateSelectionPill();
           });
         }
       })(caseActions[c]);
@@ -759,12 +836,14 @@
 
     if (clearTextBtn) {
       clearTextBtn.addEventListener("click", function () {
+        if (textarea && textarea.value) pushUndoSnapshot(textarea.value);
         if (textarea) textarea.value = "";
         try {
           localStorage.removeItem(AUTOSAVE_TEXT_KEY);
         } catch (e) {}
         resetDocumentState();
         updateAnalysis();
+        updateSelectionPill();
         showToast(tr("toast_cleared", "Editor cleared."));
       });
     }

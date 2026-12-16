@@ -202,8 +202,12 @@ def i18n_data_html(t):
         "msg_no_density": t["msg_no_density"],
         "msg_no_doc": t["msg_no_doc"],
         "msg_refs_excluded": t["msg_refs_excluded"],
+        "lbl_selected": t["lbl_selected"],
         "toast_copied": t["toast_copied"],
         "toast_copy_err": t["toast_copy_err"],
+        "toast_pasted": t["toast_pasted"],
+        "toast_paste_err": t["toast_paste_err"],
+        "toast_undone": t["toast_undone"],
         "toast_empty": t["toast_empty"],
         "toast_cleared": t["toast_cleared"],
         "toast_autosave_on": t["toast_autosave_on"],
@@ -219,43 +223,6 @@ def studio_shell_html(t, page_mode="studio"):
     ref_checked = " checked" if page_mode == "pdf" else ""
     goal_val = "300" if page_mode == "hindi" else ("250" if page_mode == "marathi" else "500")
     return f"""    <section id="tool-shell" aria-label="{esc(t['brand_name'])}">
-      <div class="studio-topbar">
-        <div class="topbar-left">
-          <span class="pill-label">{esc(t['lbl_samples'])}</span>
-          <div id="sample-pills" class="pill-group">
-            <button id="btn-sample-en" class="pill-btn" type="button">{esc(t['sample_en'])}</button>
-            <button id="btn-sample-hi" class="pill-btn" type="button">{esc(t['sample_hi'])}</button>
-            <button id="btn-sample-mr" class="pill-btn" type="button">{esc(t['sample_mr'])}</button>
-          </div>
-        </div>
-        <div class="topbar-right">
-          <div id="word-mode-group" class="segmented-toggle" role="group" aria-label="Word counting mode">
-            <button id="btn-mode-standard" class="seg-btn is-active" type="button" data-word-mode="standard" aria-pressed="true">{esc(t['mode_standard'])}</button>
-            <button id="btn-mode-msword" class="seg-btn" type="button" data-word-mode="msword" aria-pressed="false">{esc(t['mode_msword'])}</button>
-          </div>
-          <label class="toggle-chip" for="chk-exclude-refs">
-            <input id="chk-exclude-refs" type="checkbox"{ref_checked}>
-            <span>{esc(t['lbl_exclude_refs'])}</span>
-          </label>
-          <label class="toggle-chip" for="chk-autosave">
-            <input id="chk-autosave" type="checkbox">
-            <span>{esc(t['lbl_autosave'])}</span>
-          </label>
-        </div>
-      </div>
-
-      <div id="drop-zone">
-        <input id="file-input" type="file" accept=".pdf,.docx,.odt,.txt,.md,.csv,.log" class="sr-only" aria-label="{esc(t['btn_browse'])}">
-        <div class="drop-info">
-          <span id="upload-badge">PDF / DOCX / TXT</span>
-          <span id="upload-status">{esc(t['drop_hint'])}</span>
-        </div>
-        <div class="drop-actions">
-          <button id="btn-browse-file" class="btn-primary" type="button">{esc(t['btn_browse'])}</button>
-          <button id="btn-clear-doc" class="btn-ghost" type="button" hidden>{esc(t['btn_clear_doc'])}</button>
-        </div>
-      </div>
-
       <div id="primary-metrics" class="primary-metrics">
         <div class="kpi-card is-hero-kpi" data-kpi="words">
           <span class="kpi-label">{esc(t['kpi_words'])}</span>
@@ -334,7 +301,18 @@ def studio_shell_html(t, page_mode="studio"):
       </div>
 
       <div id="editor-card" class="editor-card">
-        <textarea id="wc-input" rows="11" placeholder="{esc(t['textarea_placeholder'])}" aria-label="{esc(t['h1'])}"></textarea>
+        <div class="editor-quickbar">
+          <div class="toolbar-group">
+            <button id="btn-paste-text" class="tool-btn tool-btn-accent" type="button">{esc(t['btn_paste'])}</button>
+            <button id="btn-undo-text" class="tool-btn" type="button" disabled>{esc(t['btn_undo'])}</button>
+            <span id="selection-pill" class="selection-pill" hidden></span>
+          </div>
+          <div class="toolbar-group">
+            <button id="btn-copy-text" class="tool-btn" type="button">{esc(t['btn_copy_text'])}</button>
+            <button id="btn-clear-text" class="tool-btn" type="button">{esc(t['btn_clear_text'])}</button>
+          </div>
+        </div>
+        <textarea id="wc-input" rows="10" placeholder="{esc(t['textarea_placeholder'])}" aria-label="{esc(t['h1'])}"></textarea>
         <div class="editor-toolbar">
           <div class="toolbar-group">
             <button id="btn-case-upper" class="tool-btn" type="button">{esc(t['btn_upper'])}</button>
@@ -345,11 +323,46 @@ def studio_shell_html(t, page_mode="studio"):
             <button id="btn-strip-empty" class="tool-btn" type="button">{esc(t['btn_strip_empty'])}</button>
           </div>
           <div class="toolbar-group">
-            <button id="btn-copy-text" class="tool-btn" type="button">{esc(t['btn_copy_text'])}</button>
             <button id="btn-export-txt" class="tool-btn" type="button">{esc(t['btn_export_txt'])}</button>
             <button id="btn-export-report" class="tool-btn" type="button">{esc(t['btn_export_report'])}</button>
-            <button id="btn-clear-text" class="tool-btn" type="button">{esc(t['btn_clear_text'])}</button>
           </div>
+        </div>
+      </div>
+
+      <div id="drop-zone">
+        <input id="file-input" type="file" accept=".pdf,.docx,.odt,.txt,.md,.csv,.log" class="sr-only" aria-label="{esc(t['btn_browse'])}">
+        <div class="drop-info">
+          <span id="upload-badge">PDF / DOCX / TXT</span>
+          <span id="upload-status">{esc(t['drop_hint'])}</span>
+        </div>
+        <div class="drop-actions">
+          <button id="btn-browse-file" class="btn-primary" type="button">{esc(t['btn_browse'])}</button>
+          <button id="btn-clear-doc" class="btn-ghost" type="button" hidden>{esc(t['btn_clear_doc'])}</button>
+        </div>
+      </div>
+
+      <div class="studio-topbar">
+        <div class="topbar-left">
+          <span class="pill-label">{esc(t['lbl_samples'])}</span>
+          <div id="sample-pills" class="pill-group">
+            <button id="btn-sample-en" class="pill-btn" type="button">{esc(t['sample_en'])}</button>
+            <button id="btn-sample-hi" class="pill-btn" type="button">{esc(t['sample_hi'])}</button>
+            <button id="btn-sample-mr" class="pill-btn" type="button">{esc(t['sample_mr'])}</button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div id="word-mode-group" class="segmented-toggle" role="group" aria-label="Word counting mode">
+            <button id="btn-mode-standard" class="seg-btn is-active" type="button" data-word-mode="standard" aria-pressed="true">{esc(t['mode_standard'])}</button>
+            <button id="btn-mode-msword" class="seg-btn" type="button" data-word-mode="msword" aria-pressed="false">{esc(t['mode_msword'])}</button>
+          </div>
+          <label class="toggle-chip" for="chk-exclude-refs">
+            <input id="chk-exclude-refs" type="checkbox"{ref_checked}>
+            <span>{esc(t['lbl_exclude_refs'])}</span>
+          </label>
+          <label class="toggle-chip" for="chk-autosave">
+            <input id="chk-autosave" type="checkbox">
+            <span>{esc(t['lbl_autosave'])}</span>
+          </label>
         </div>
       </div>
 

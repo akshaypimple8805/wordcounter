@@ -40,7 +40,7 @@ STUDIO_REQUIRED_IDS = SHARED_IDS + [
     "primary-metrics", "kpi-words", "kpi-chars", "kpi-chars-nospace", "kpi-sentences", "kpi-paragraphs", "kpi-reading-time",
     "char-breakdown-strip", "devanagari-strip", "ref-excluded-banner",
     "calc-dual-bar", "calc-mode-text", "calc-mode-words", "calc-words-panel", "calc-word-input", "calc-wpm-presets",
-    "editor-card", "wc-input", "btn-case-upper", "btn-case-lower", "btn-case-title", "btn-case-sentence",
+    "editor-card", "wc-input", "btn-paste-text", "btn-undo-text", "selection-pill", "btn-case-upper", "btn-case-lower", "btn-case-title", "btn-case-sentence",
     "btn-clean-spaces", "btn-strip-empty", "btn-copy-text", "btn-export-txt", "btn-export-report", "btn-clear-text",
     "goal-bar", "goal-presets", "goal-target-input", "goal-progress-fill", "goal-status-text",
     "analytics-bento", "bento-tabs", "tab-overview", "tab-density", "tab-limits", "tab-pages",
@@ -61,9 +61,9 @@ SPLIT_MODES = {
 LEGAL_SLUGS = {"about", "contact", "privacy-policy", "disclaimer", "terms"}
 
 I18N_REQUIRED_KEYS = (
-    "drop_hint", "msg_no_density", "msg_no_doc", "msg_refs_excluded",
-    "toast_copied", "toast_copy_err", "toast_empty", "toast_cleared",
-    "toast_autosave_on", "toast_autosave_off", "toast_err_file",
+    "drop_hint", "msg_no_density", "msg_no_doc", "msg_refs_excluded", "lbl_selected",
+    "toast_copied", "toast_copy_err", "toast_pasted", "toast_paste_err", "toast_undone",
+    "toast_empty", "toast_cleared", "toast_autosave_on", "toast_autosave_off", "toast_err_file",
 )
 
 
@@ -149,7 +149,7 @@ def main():
         ),
     )
 
-    if not (120 <= len(en) <= 175):
+    if not (120 <= len(en) <= 185):
         errors.append(f"EN_KEY_COUNT_OUT_OF_RANGE:{len(en)}")
     for k, v in en.items():
         if "\u2014" in v or "--" in v or "Direct Answer:" in v or "Maharashtra, India" in v:
