@@ -45,6 +45,40 @@
     if (btn) btn.setAttribute("aria-pressed", isNight ? "true" : "false");
   }
 
+  function focusToolWorkspace() {
+    var shell = document.getElementById("tool-shell");
+    if (!shell) return false;
+    var navToggle = document.getElementById("nav-toggle");
+    var mainNav = document.getElementById("main-nav");
+    if (mainNav && mainNav.classList.contains("is-open")) {
+      mainNav.classList.remove("is-open");
+      if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+    }
+    try {
+      shell.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      shell.scrollIntoView();
+    }
+    shell.classList.remove("tool-spotlight");
+    void shell.offsetWidth;
+    shell.classList.add("tool-spotlight");
+    setTimeout(function () {
+      shell.classList.remove("tool-spotlight");
+    }, 1100);
+    var wordsPanel = document.getElementById("calc-words-panel");
+    var wordInput = document.getElementById("calc-word-input");
+    var textArea = document.getElementById("wc-input");
+    var target = (wordsPanel && !wordsPanel.hidden && wordInput) ? wordInput : textArea;
+    if (target) {
+      try {
+        target.focus({ preventScroll: true });
+      } catch (e) {
+        target.focus();
+      }
+    }
+    return true;
+  }
+
   function initHeader() {
     var saved = "day";
     try {
@@ -71,6 +105,25 @@
         var open = mainNav.classList.toggle("is-open");
         navToggle.setAttribute("aria-expanded", open ? "true" : "false");
       });
+    }
+
+    var startBtn = document.getElementById("nav-start-btn");
+    if (startBtn) {
+      startBtn.addEventListener("click", function (e) {
+        if (document.getElementById("tool-shell")) {
+          e.preventDefault();
+          focusToolWorkspace();
+          if (window.history && window.history.replaceState) {
+            try {
+              window.history.replaceState(null, "", "#tool-shell");
+            } catch (err) {}
+          }
+        }
+      });
+    }
+
+    if (window.location.hash === "#tool-shell" && document.getElementById("tool-shell")) {
+      setTimeout(focusToolWorkspace, 80);
     }
 
     var langSel = document.getElementById("lang-switcher");

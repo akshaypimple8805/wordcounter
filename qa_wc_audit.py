@@ -129,6 +129,12 @@ def main():
     css_txt = (SITE / "styles.css").read_text(encoding="utf-8") if (SITE / "styles.css").exists() else ""
     if "fonts.googleapis.com" in css_txt or "fonts.gstatic.com" in css_txt:
         errors.append("EXTERNAL_FONT_CDN_IN_CSS")
+    if re.search(r"#nav-start-btn\s*\{\s*display\s*:\s*none", css_txt):
+        errors.append("MOBILE_START_BTN_HIDDEN_IN_CSS")
+
+    ui_js_txt = (SITE / "assets/js/wc-ui.js").read_text(encoding="utf-8") if (SITE / "assets/js/wc-ui.js").exists() else ""
+    if "nav-start-btn" not in ui_js_txt or "focusToolWorkspace" not in ui_js_txt:
+        errors.append("START_BTN_HANDLER_MISSING_IN_JS")
 
     en = json.loads((SITE / "lang" / "en.json").read_text(encoding="utf-8"))
     en_plain = {k: tt.plain(v) for k, v in en.items()}

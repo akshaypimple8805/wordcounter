@@ -328,33 +328,45 @@ textarea {
   }
 
   .brand {
-    font-size: 0.96rem;
-    gap: 7px;
+    font-size: 0.9rem;
+    gap: 6px;
   }
 
   .brand-mark {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .header-controls {
+    gap: 5px;
   }
 
   #nav-start-btn {
-    display: none;
+    display: inline-flex;
+    height: 30px;
+    padding: 0 9px;
+    font-size: 0.76rem;
   }
 
   #lang-switcher {
-    max-width: 82px;
-    height: 32px;
-    font-size: 0.78rem;
+    max-width: 66px;
+    height: 30px;
+    font-size: 0.75rem;
     padding: 0 4px;
   }
 
   #theme-toggle,
   #nav-toggle {
-    height: 32px;
+    height: 30px;
   }
 
   #theme-toggle {
-    width: 32px;
+    width: 30px;
+  }
+
+  #nav-toggle {
+    padding: 0 8px;
+    font-size: 0.76rem;
   }
 }
 
@@ -384,11 +396,18 @@ textarea {
 
 /* Studio Workspace Card */
 #tool-shell {
+  scroll-margin-top: 74px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   padding: 16px;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#tool-shell.tool-spotlight {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), var(--shadow-md);
 }
 
 /* Top Utility Bar */
