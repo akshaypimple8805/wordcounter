@@ -12,5 +12,5 @@
 
 ## Trust & Legal
 - Creator: Akshay Pimple (https://akshaypimple8805.github.io/)
-- Contact: marathijosh143@gmail.com
+- Contact: kpimple234+words@gmail.com
 - Privacy: Zero server text or document uploads; all processing runs locally in browser RAM.
