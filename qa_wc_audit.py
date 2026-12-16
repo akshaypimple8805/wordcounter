@@ -131,6 +131,8 @@ def main():
         errors.append("EXTERNAL_FONT_CDN_IN_CSS")
     if re.search(r"#nav-start-btn\s*\{\s*display\s*:\s*none", css_txt):
         errors.append("MOBILE_START_BTN_HIDDEN_IN_CSS")
+    if "line-clamp" in css_txt:
+        errors.append("FORBIDDEN_LINE_CLAMP_TRUNCATION_IN_CSS")
 
     ui_js_txt = (SITE / "assets/js/wc-ui.js").read_text(encoding="utf-8") if (SITE / "assets/js/wc-ui.js").exists() else ""
     if "nav-start-btn" not in ui_js_txt or "focusToolWorkspace" not in ui_js_txt:

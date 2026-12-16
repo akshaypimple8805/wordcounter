@@ -1,9 +1,9 @@
-const CACHE_NAME = "wordcounter-65931fd2";
+const CACHE_NAME = "wordcounter-b63deb24";
 const PRECACHE = [
   "/",
-  "/styles.css?v=65931fd2",
-  "/assets/js/wc-engine.js?v=65931fd2",
-  "/assets/js/wc-ui.js?v=65931fd2",
+  "/styles.css?v=b63deb24",
+  "/assets/js/wc-engine.js?v=b63deb24",
+  "/assets/js/wc-ui.js?v=b63deb24",
   "/manifest.webmanifest"
 ];
 
