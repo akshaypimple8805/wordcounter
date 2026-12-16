@@ -29,7 +29,11 @@ from translate_template import LANGUAGES  # noqa: E402
 from split_content import SPLIT_PAGES  # noqa: E402
 from legal_content import LEGAL_PAGES  # noqa: E402
 
-assert len(LANGUAGES) == 72, f"Expected 72 languages, got {len(LANGUAGES)}"
+assert len(LANGUAGES) == 72, f"Expected 72 base languages, got {len(LANGUAGES)}"
+WC_LANGUAGES = list(LANGUAGES) + [
+    ("hi", "hi", "हिन्दी", False),
+    ("mr", "mr", "मराठी", False),
+]
 
 RTL_CODES = {"ar", "fa", "he", "ur", "ps"}
 
@@ -95,7 +99,7 @@ def load_json(path):
 
 def lang_options_html(selected_code="en"):
     opts = []
-    for code, _, native, _ in LANGUAGES:
+    for code, _, native, _ in WC_LANGUAGES:
         href = "/" if code == "en" else f"/{code}/"
         sel = " selected" if code == selected_code else ""
         opts.append(f'<option value="{href}"{sel}>{esc(native)}</option>')
@@ -104,7 +108,7 @@ def lang_options_html(selected_code="en"):
 
 def hreflang_block():
     lines = []
-    for code, href, _, _ in LANGUAGES:
+    for code, href, _, _ in WC_LANGUAGES:
         u = f"{BASE}/" if code == "en" else f"{BASE}/{code}/"
         lines.append(f'  <link rel="alternate" hreflang="{href}" href="{u}">')
     lines.append(f'  <link rel="alternate" hreflang="x-default" href="{BASE}/">')
@@ -659,11 +663,6 @@ def render_home_or_locale(code, dir_attr, t):
       <p>{esc(t['art_s6_p2'])}</p>
     </article>
 
-    <div class="author-strip">
-      <span>{esc(t['author_bio'])}</span>
-      <span>{LAST_UPDATED}</span>
-    </div>
-
 {faq_section_html(t['faq_h2'], faqs)}
   </main>
 {footer_html(t)}
@@ -727,11 +726,6 @@ def render_split_page(spec, en_t):
       <p>{esc(spec['intro_p'])}</p>
 {chr(10).join(sections_html)}
     </article>
-
-    <div class="author-strip">
-      <span>{esc(en_t['author_bio'])}</span>
-      <span>Last updated: {LAST_UPDATED}</span>
-    </div>
 
 {faq_section_html(f"Frequently Asked Questions: {en_t[spec['nav_key']]}", spec['faqs'])}
   </main>
@@ -948,7 +942,7 @@ def render_root_infra(urls):
 > 100% client-side Unicode Intl.Segmenter word counter, Devanagari Hindi & Marathi akshar counter, local PDF/DOCX/TXT extractor with reference exclusion, character counter, and reading time calculator.
 
 ## Core Tools
-- [Word Counter Studio]({BASE}/): Live word count, Standard vs MS Word mode, Hindi & Marathi akshars, PDF/DOCX extraction, keyword density, and reading time in 72 languages.
+- [Word Counter Studio]({BASE}/): Live word count, Standard vs MS Word mode, Hindi & Marathi akshars, PDF/DOCX extraction, keyword density, and reading time in 74 languages.
 - [PDF Word Counter]({BASE}/pdf-word-counter/): Zero-upload browser PDF, DOCX, ODT, and TXT counter with Exclude References toggle and per-page word counts.
 - [Hindi Word Counter]({BASE}/hindi-word-counter/): Devanagari word, akshar cluster, matra, halant, and Poorna Viram sentence counter for SSC and CPCT prep.
 - [Marathi Word Counter]({BASE}/marathi-word-counter/): Marathi word, jodakshar, akshar cluster, and MPSC essay word counter.
@@ -990,7 +984,7 @@ def main():
 
     rendered_locales = 1
     if not args.en_only:
-        for code, _, _, is_rtl in LANGUAGES:
+        for code, _, _, is_rtl in WC_LANGUAGES:
             if code == "en":
                 continue
             lp = ROOT / "lang" / f"{code}.json"

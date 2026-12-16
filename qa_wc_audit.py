@@ -17,6 +17,15 @@ BASE = "https://wordcounter.maharashtraboardsolutions.net"
 sys.path.insert(0, str(ROOT / "templates"))
 import translate_template as tt  # noqa: E402
 
+tt.COMPLEX_LANGS.update({"hi", "mr"})
+tt.SCRIPT_HINTS.update({"hi": "Hindi (हिन्दी)", "mr": "Marathi (मराठी)"})
+tt.NON_LATIN_BANDS.update({"hi": [(0x0900, 0x097F)], "mr": [(0x0900, 0x097F)]})
+
+WC_LANGUAGES = list(tt.LANGUAGES) + [
+    ("hi", "hi", "हिन्दी", False),
+    ("mr", "mr", "मराठी", False),
+]
+
 RTL_CODES = {"ar", "fa", "he", "ur", "ps"}
 
 SHARED_IDS = [
@@ -143,7 +152,7 @@ def main():
             errors.append(f"DEVANAGARI_IN_EN_JSON:{k}")
 
     present_langs = 0
-    for code, *_ in tt.LANGUAGES:
+    for code, *_ in WC_LANGUAGES:
         jp = SITE / "lang" / f"{code}.json"
         if not jp.exists():
             continue
@@ -210,6 +219,8 @@ def main():
             errors.append(f"DOUBLE_ESCAPE:{rel}")
         if 'data-theme="day"' not in txt:
             errors.append(f"NO_DAY_THEME_DEFAULT:{rel}")
+        if 'class="author-strip"' in txt:
+            errors.append(f"FORBIDDEN_AUTHOR_STRIP:{rel}")
 
         m_dir = re.search(r'<html\s+lang="([^"]+)"\s+dir="([^"]+)"', txt)
         if not m_dir:
@@ -264,13 +275,13 @@ def main():
                 graph = []
 
         opt_count = len(re.findall(r'<option value="[^"]+"', txt.split('id="lang-switcher"')[1].split("</select>")[0])) if 'id="lang-switcher"' in txt else 0
-        if opt_count != 72:
+        if opt_count != len(WC_LANGUAGES):
             errors.append(f"LANG_SWITCHER_COUNT:{rel}:{opt_count}")
 
-        is_home_or_locale = folder == "" or any(c == folder for c, *_ in tt.LANGUAGES)
+        is_home_or_locale = folder == "" or any(c == folder for c, *_ in WC_LANGUAGES)
         if is_home_or_locale:
             hreflang_cnt = len(re.findall(r'<link rel="alternate" hreflang="', txt))
-            if hreflang_cnt != 73:
+            if hreflang_cnt != len(WC_LANGUAGES) + 1:
                 errors.append(f"HREFLANG_COUNT:{rel}:{hreflang_cnt}")
             for req_id in STUDIO_REQUIRED_IDS:
                 if not has_id(txt, req_id):

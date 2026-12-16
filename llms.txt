@@ -3,7 +3,7 @@
 > 100% client-side Unicode Intl.Segmenter word counter, Devanagari Hindi & Marathi akshar counter, local PDF/DOCX/TXT extractor with reference exclusion, character counter, and reading time calculator.
 
 ## Core Tools
-- [Word Counter Studio](https://wordcounter.maharashtraboardsolutions.net/): Live word count, Standard vs MS Word mode, Hindi & Marathi akshars, PDF/DOCX extraction, keyword density, and reading time in 72 languages.
+- [Word Counter Studio](https://wordcounter.maharashtraboardsolutions.net/): Live word count, Standard vs MS Word mode, Hindi & Marathi akshars, PDF/DOCX extraction, keyword density, and reading time in 74 languages.
 - [PDF Word Counter](https://wordcounter.maharashtraboardsolutions.net/pdf-word-counter/): Zero-upload browser PDF, DOCX, ODT, and TXT counter with Exclude References toggle and per-page word counts.
 - [Hindi Word Counter](https://wordcounter.maharashtraboardsolutions.net/hindi-word-counter/): Devanagari word, akshar cluster, matra, halant, and Poorna Viram sentence counter for SSC and CPCT prep.
 - [Marathi Word Counter](https://wordcounter.maharashtraboardsolutions.net/marathi-word-counter/): Marathi word, jodakshar, akshar cluster, and MPSC essay word counter.
