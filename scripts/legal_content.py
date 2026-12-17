@@ -14,7 +14,7 @@ ABOUT_HTML = """
     <p><strong>Execution Model:</strong> 100% Client-Side Vanilla JavaScript</p>
     <p><strong>Script Tokenization:</strong> Unicode Intl.Segmenter (Word &amp; Grapheme)</p>
     <p><strong>Document Parsers:</strong> Local PDF Stream / CMap, DOCX &amp; ODT ZIP XML</p>
-    <p><strong>Corrections SLA:</strong> 24 to 48 hours via kpimple234+words@gmail.com</p>
+    <p><strong>Corrections SLA:</strong> 24 to 48 hours via marathijosh143@gmail.com</p>
   </div>
 </section>
 
@@ -55,7 +55,7 @@ ABOUT_HTML = """
 CONTACT_HTML = """
 <section class="legal-panel">
   <h1>Contact WordCounter Support</h1>
-  <p>Found an edge case in Hindi or Marathi akshar counting, a PDF text stream quirk, a translation improvement, or a feature suggestion for WordCounter? Write to us anytime at <strong>kpimple234+words@gmail.com</strong>. We respond within <strong>24 to 48 hours</strong> globally.</p>
+  <p>Found an edge case in Hindi or Marathi akshar counting, a PDF text stream quirk, a translation improvement, or a feature suggestion for WordCounter? Write to us anytime at <strong>marathijosh143@gmail.com</strong>. We respond within <strong>24 to 48 hours</strong> globally.</p>
   <p><strong>Last updated:</strong> December 16, 2026</p>
 </section>
 
@@ -69,7 +69,7 @@ CONTACT_HTML = """
       <li><strong>Browser &amp; Device:</strong> Example: Windows 11 Chrome, macOS Safari, iPhone Safari, or Android Chrome.</li>
       <li><strong>Symptom Observed:</strong> Example: Scanned PDF warning, character count mismatch on specific Unicode emoji or conjunct, or mobile layout issue.</li>
     </ul>
-    <p><strong>Direct Email:</strong> <a href="mailto:kpimple234+words@gmail.com">kpimple234+words@gmail.com</a></p>
+    <p><strong>Direct Email:</strong> <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a></p>
     <button id="btn-copy-email" class="btn-secondary" type="button">Copy Support Email</button>
     <p id="copy-email-status" aria-live="polite" style="margin-top:8px;font-size:0.86rem;color:var(--teal);"></p>
   </section>
@@ -142,7 +142,7 @@ PRIVACY_HTML = """
   </div>
   <div class="bento-card">
     <h2>COPPA Children's Privacy</h2>
-    <p>WordCounter is a general writing utility not directed toward children under age 13 and does not knowingly collect personal information from children under 13. Parents or guardians may contact <a href="mailto:kpimple234+words@gmail.com">kpimple234+words@gmail.com</a> anytime.</p>
+    <p>WordCounter is a general writing utility not directed toward children under age 13 and does not knowingly collect personal information from children under 13. Parents or guardians may contact <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a> anytime.</p>
   </div>
 </section>
 """
@@ -204,7 +204,7 @@ TERMS_HTML = """
   <h2>Intellectual Property, Liability &amp; Governing Law</h2>
   <p><strong>Your Content Ownership:</strong> You retain 100% ownership and copyright over every essay, manuscript, PDF, DOCX file, and text snippet analyzed inside WordCounter. Because all parsing and counting executes strictly in your local browser, we assert zero license or claim over your writing.</p>
   <p><strong>Limitation of Liability:</strong> To the maximum extent permitted by law, WordCounter and its creator (<a href="https://akshaypimple8805.github.io/" target="_blank" rel="noopener">Akshay Pimple</a>) shall not be liable for any indirect, incidental, or consequential damages, rejected submissions, or data loss arising from use of this utility.</p>
-  <p><strong>Governing Law:</strong> These Terms &amp; Conditions are governed by and construed in accordance with the <strong>laws of India</strong>, without regard to conflict-of-law principles. Questions may be sent to <a href="mailto:kpimple234+words@gmail.com">kpimple234+words@gmail.com</a>.</p>
+  <p><strong>Governing Law:</strong> These Terms &amp; Conditions are governed by and construed in accordance with the <strong>laws of India</strong>, without regard to conflict-of-law principles. Questions may be sent to <a href="mailto:marathijosh143@gmail.com">marathijosh143@gmail.com</a>.</p>
 </section>
 """
 
@@ -218,7 +218,7 @@ LEGAL_PAGES = {
     "contact": {
         "slug": "contact",
         "title": "Contact WordCounter: Bug Reports & Support",
-        "description": "Contact WordCounter support at kpimple234+words@gmail.com for bug reports, Hindi or Marathi script feedback, or translation corrections within 24 to 48 hours.",
+        "description": "Contact WordCounter support at marathijosh143@gmail.com for bug reports, Hindi or Marathi script feedback, or translation corrections within 24 to 48 hours.",
         "body": CONTACT_HTML,
     },
     "privacy-policy": {
